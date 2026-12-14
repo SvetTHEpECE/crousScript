@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: moniteur
+  group: moniteur-cycle
   cancel-in-progress: false
 
 jobs:
