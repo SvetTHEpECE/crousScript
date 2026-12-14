@@ -10,10 +10,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: moniteur-cycle
-  cancel-in-progress: false
-
 jobs:
   cycle:
     runs-on: ubuntu-latest
