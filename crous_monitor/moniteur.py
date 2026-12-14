@@ -1,6 +1,7 @@
 """Le cœur : un cycle de vérification pour chaque surveillance (cf. CONTEXT.md)."""
 
 import html
+import os
 import sqlite3
 
 from . import crous, etat, telegram
@@ -52,6 +53,9 @@ def executer_cycle(config: Config, conn: sqlite3.Connection, zones: dict[str, Zo
     for surveillance in config.surveillances:
         zone = zones[surveillance.nom]
         annonces = _annonces_zone(zone, tool_ids)
+        mots = [m.strip().lower() for m in os.environ.get("RESIDENCES", "dolines,newton").split(",") if m.strip()]
+        if mots:
+            annonces = [a for a in annonces if any(m in (a.residence + a.brut).lower() for m in mots)]
         a_alerter = etat.comparer(conn, surveillance.nom, annonces)
 
         for annonce, motif in a_alerter:
