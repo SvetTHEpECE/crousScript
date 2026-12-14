@@ -60,7 +60,7 @@ jobs:
             fi
             dernier=$(cat veille_signe.txt 2>/dev/null || echo 0)
             if [ $((maintenant - dernier)) -gt 604800 ]; then
-              envoyer "✅ Moniteur CROUS actif (signe de vie hebdomadaire) — surveillance Dolines et Isaac Newton."
+              envoyer "✅ Moniteur CROUS actif (signe de vie hebdomadaire) — surveillance Dolines, Isaac Newton + plans B (Clémentines Cannes, Baie des Anges et Saint-Antoine Nice)."
               echo $maintenant > veille_signe.txt
             fi
           fi
