@@ -7,9 +7,6 @@ on:
   schedule:
     - cron: "*/5 * * * *"  # toutes les ~5 min (GitHub peut retarder de 5-15 min)
 
-permissions:
-  contents: write
-
 jobs:
   cycle:
     runs-on: ubuntu-latest
