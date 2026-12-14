@@ -32,6 +32,7 @@ jobs:
         env:
           CITY: ${{ vars.CITY || 'Lyon' }}
           MARGIN_KM: ${{ vars.MARGIN_KM || '5' }}
+          ZONE_BBOX: ${{ vars.ZONE_BBOX }}
           RESIDENCES: ${{ vars.RESIDENCES || 'dolines,newton' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
