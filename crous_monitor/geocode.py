@@ -1,6 +1,7 @@
 """Conversion d'un nom de ville en zone de surveillance (bounding box élargie d'une marge)."""
 
 import math
+import os
 from dataclasses import dataclass
 
 import requests
@@ -21,6 +22,10 @@ class Zone:
 
 def zone_pour_ville(nom: str, marge_km: float) -> Zone:
     """Géocode la commune la plus peuplée portant ce nom et élargit sa bbox de marge_km."""
+    fixe = os.environ.get("ZONE_BBOX")
+    if fixe:
+        lon_min, lat_min, lon_max, lat_max = (float(x) for x in fixe.split(","))
+        return Zone(ville=nom, lon_min=lon_min, lat_min=lat_min, lon_max=lon_max, lat_max=lat_max)
     reponse = requests.get(
         GEO_API,
         params={"nom": nom, "fields": "nom,bbox", "boost": "population", "limit": 1},
